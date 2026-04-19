@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>diaryof.rajniii_ — brand bible</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    background: #0f1110;
+    color: #e8e4dc;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 16px;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 48px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .hero-hook {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #D4A24A;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0 24px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    overflow-x: auto;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 1.5px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: rgba(255,255,255,0.7); }
+  .nav-btn.active { color: #D4A24A; border-bottom-color: #D4A24A; }
+
+  .section { display: none; padding: 40px 24px; max-width: 680px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 32px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 10px;
+  }
+
+  .card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .card-value span { color: #D4A24A; }
+
+  .card-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .color-swatch {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .swatch-block { height: 64px; width: 100%; }
+
+  .swatch-info {
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2px;
+  }
+
+  .swatch-hex {
+    font-family: monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .swatch-use {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .quote-preview {
+    background: #1a1c19;
+    border-radius: 12px;
+    padding: 32px 28px;
+    margin-bottom: 16px;
+    border: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .qp-hook {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 10px;
+  }
+
+  .qp-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .qp-main span { color: #D4A24A; }
+
+  .qp-sub {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .track {
+    border-left: 2px solid #D4A24A;
+    padding-left: 20px;
+    margin-bottom: 24px;
+  }
+
+  .track-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #D4A24A;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .track-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .track-eg {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-style: italic;
+  }
+
+  .idea-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .idea-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #D4A24A;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .idea-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .idea-type {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-top: 3px;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 14px;
+    background: none;
+    border: 0.5px dashed rgba(255,255,255,0.15);
+    border-radius: 10px;
+    color: rgba(255,255,255,0.3);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s;
+  }
+
+  .add-btn:hover {
+    border-color: #D4A24A;
+    color: #D4A24A;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .idea-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #e8e4dc;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .idea-input:focus { border-color: #D4A24A; }
+
+  .idea-input::placeholder { color: rgba(255,255,255,0.2); }
+
+  .save-btn {
+    background: #D4A24A;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    color: #1a1208;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .save-btn:hover { opacity: 0.85; }
+
+  .hidden { display: none; }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(212,162,74,0.12);
+    color: #D4A24A;
+    margin: 3px 3px 3px 0;
+  }
+
+  .divider {
+    height: 0.5px;
+    background: rgba(255,255,255,0.07);
+    margin: 24px 0;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: #D4A24A;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-top: 4px;
+  }
+</style>
+
+<div class="hero">
+  <p class="hero-label">brand bible</p>
+  <h1 class="hero-name">diaryof.rajniii_</h1>
+  <p class="hero-hook">still finding it —</p>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('identity')">Identity</button>
+  <button class="nav-btn" onclick="show('visual')">Visual</button>
+  <button class="nav-btn" onclick="show('content')">Content</button>
+  <button class="nav-btn" onclick="show('quotes')">Quotes</button>
+  <button class="nav-btn" onclick="show('ideas')">Ideas</button>
+  <button class="nav-btn" onclick="show('stats')">Stats</button>
+</nav>
+
+<div id="identity" class="section active">
+  <p class="section-title">who you are</p>
+
+  <div class="card">
+    <div class="card-label">name</div>
+    <div class="card-value">Rajni, 24</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">page name</div>
+    <div class="card-value">diaryof.rajniii_</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">what this page is</div>
+    <div class="card-body">A personal diary — public but personal. Not a travel guide. Not a reviewer. Just Rajni's eyes on the world, shared so others can feel what she feels. A continuous diary entry that anyone can read.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">core vibe</div>
+    <div class="card-value"><span>Freedom.</span> Seeing life as it is. Not pretending everything is perfect — but finding the good in the life we have.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">what drives you</div>
+    <div class="card-body">Sharing what you see so that people feel the same way you do — and feel better for it. The content is for others what your written diary was for you: honest, hopeful, real.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">your edge</div>
+    <div class="card-body">Professional designer (3.5 years). Your content looks intentional because it is. Most travel creators can't do what you do with a frame. You film what others walk past — the honest eye.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">signature hook</div>
+    <div class="card-value"><span>still finding it —</span></div>
+  </div>
+</div>
+
+<div id="visual" class="section">
+  <p class="section-title">visual identity</p>
+
+  <div class="card">
+    <div class="card-label">primary font</div>
+    <div class="card-value">Cormorant Garamond italic</div>
+    <div style="margin-top:8px" class="card-body">Soft, literary, personal. Like handwriting in a real diary. Use for all main quotes and text overlays on reels.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">secondary font</div>
+    <div class="card-body" style="font-size:13px">Lato light / Inter light — for small labels, hooks, sublines. Always small, always uppercase, always wide letter-spacing.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="section-title">color family</p>
+
+  <div class="two-col">
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#D4A24A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Warm honey</div>
+        <div class="swatch-hex">#D4A24A</div>
+        <div class="swatch-use">your original gold</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#E3BC6D"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Soft gold</div>
+        <div class="swatch-hex">#E3BC6D</div>
+        <div class="swatch-use">bright / airy reels</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#C8913A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Deep amber</div>
+        <div class="swatch-hex">#C8913A</div>
+        <div class="swatch-use">moody / dark reels</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#BF8C3A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Raw gold</div>
+        <div class="swatch-hex">#BF8C3A</div>
+        <div class="swatch-use">vintage / warm reels</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-label">color rule</div>
+    <div class="card-body">Not one fixed color — one color family. Use intuitively based on the mood and background of each reel. Always warm gold, always from this family. Never neon, never cold.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="section-title">text overlay template</p>
+
+  <div class="quote-preview">
+    <p class="qp-hook">still finding it —</p>
+    <p class="qp-main">go where the <span>wind</span> goes</p>
+    <p class="qp-sub">some mornings, the window is enough.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">overlay structure</div>
+    <div class="card-body">
+      1. Hook in tiny uppercase — <span style="color:#D4A24A">still finding it —</span><br><br>
+      2. Main quote in Cormorant italic — white with one gold word<br><br>
+      3. Subline in tiny uppercase, faded — the diary thought<br><br>
+      4. Username top-right corner, very faded
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">instagram safe zone rule</div>
+    <div class="card-body">All text must sit in the center square of the reel — away from the top username bar and bottom caption area. Never place text in the top 15% or bottom 20% of the frame.</div>
+  </div>
+</div>
+
+<div id="content" class="section">
+  <p class="section-title">content strategy</p>
+
+  <div class="track">
+    <div class="track-title">Track 1 — Place reels</div>
+    <div class="track-desc">When you travel. Cinematic, quiet, observational. Film what others walk past — not the obvious view, but the chai stall next to it. The light at that specific hour. The honest eye.</div>
+    <div class="track-eg">Camp Kalote reel · Macaws + scarves + koi · Future trips</div>
+  </div>
+
+  <div class="track">
+    <div class="track-title">Track 2 — Thought reels</div>
+    <div class="track-desc">Between travels. Cinematic clips of ordinary Mumbai moments — rain on a window, chai steam, morning light — paired with a diary thought. You don't need to go anywhere. Mumbai is full of frames.</div>
+    <div class="track-eg">Chai + misty mountain · Local train · Monsoon window</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-label">posting rhythm</div>
+    <div class="card-body">One strong reel per week minimum. Quality over quantity — but consistency over perfection. A good reel posted is better than a perfect reel not posted.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">caption style</div>
+    <div class="card-body">Write like a diary entry. Honest, not polished. Personal but universal. End with the location pin — not as a travel tip but as a timestamp in your diary. No hard sells, no CTAs. Just truth.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">music rule</div>
+    <div class="card-body">Soft, instrumental, natural sounds. Flute, water, wind, piano. No loud drops or trending audio that doesn't match the feeling. The music should feel like it was already playing in the place you filmed.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">what to film (anywhere)</div>
+    <div class="card-body">
+      <span class="tag">fabric in wind</span>
+      <span class="tag">steam rising</span>
+      <span class="tag">water surface</span>
+      <span class="tag">light through leaves</span>
+      <span class="tag">mist on hills</span>
+      <span class="tag">hands holding things</span>
+      <span class="tag">empty roads</span>
+      <span class="tag">birds</span>
+      <span class="tag">rain on glass</span>
+      <span class="tag">old architecture</span>
+    </div>
+  </div>
+</div>
+
+<div id="quotes" class="section">
+  <p class="section-title">quote bank</p>
+
+  <div id="quote-list">
+    <div class="quote-preview">
+      <p class="qp-hook">still finding it —</p>
+      <p class="qp-main">go where the <span>wind</span> goes</p>
+      <p class="qp-sub">some mornings, the window is enough.</p>
+    </div>
+
+    <div class="quote-preview">
+      <p class="qp-hook">still finding it —</p>
+      <p class="qp-main">living is <span>never</span> a waste</p>
+      <p class="qp-sub">life finds a way to reach you.</p>
+    </div>
+
+    <div class="quote-preview">
+      <p class="qp-hook">still finding it —</p>
+      <p class="qp-main">the <span>wind</span> knows the way</p>
+      <p class="qp-sub">trust the going, not the destination.</p>
+    </div>
+
+    <div class="quote-preview">
+      <p class="qp-hook">still finding it —</p>
+      <p class="qp-main">move like <span>clouds</span> do</p>
+      <p class="qp-sub">effortless. unhurried. free.</p>
+    </div>
+
+    <div class="quote-preview">
+      <p class="qp-hook">still finding it —</p>
+      <p class="qp-main">let the <span>sky</span> take you</p>
+      <p class="qp-sub">some days, surrender is the answer.</p>
+    </div>
+  </div>
+
+  <button class="add-btn" onclick="toggleAddQuote()">+ add a new quote</button>
+  <div id="add-quote-form" class="hidden">
+    <div class="input-row" style="margin-top:12px">
+      <input class="idea-input" id="q-main" placeholder="main quote..." />
+    </div>
+    <div class="input-row">
+      <input class="idea-input" id="q-gold" placeholder="gold word..." style="max-width:160px" />
+      <input class="idea-input" id="q-sub" placeholder="subline..." />
+    </div>
+    <div class="input-row">
+      <button class="save-btn" onclick="addQuote()">save quote</button>
+    </div>
+  </div>
+</div>
+
+<div id="ideas" class="section">
+  <p class="section-title">reel ideas</p>
+
+  <div id="ideas-list">
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div>
+        <div class="idea-text">Chai cup against monsoon window — misty mountain behind. Quote: "go where the wind goes"</div>
+        <div class="idea-type">thought reel · mumbai · ready to shoot</div>
+      </div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div>
+        <div class="idea-text">Scarves on the Camp Kalote roofline — wind moving through fabric. Quote: "drift, and don't look back"</div>
+        <div class="idea-type">place reel · camp kalote · footage exists</div>
+      </div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div>
+        <div class="idea-text">Mumbai local train — people, movement, light through windows. A thought about ordinary days.</div>
+        <div class="idea-type">thought reel · mumbai · to shoot</div>
+      </div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div>
+        <div class="idea-text">Rain on a glass window — green trees blurred behind. Slow, quiet, monsoon feel.</div>
+        <div class="idea-type">thought reel · mumbai · to shoot</div>
+      </div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div>
+        <div class="idea-text">Tall grass or reeds bending in wind — slow motion if possible. Very cinematic, very free.</div>
+        <div class="idea-type">place reel · anywhere · to shoot</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="add-btn" onclick="toggleAddIdea()">+ add a reel idea</button>
+  <div id="add-idea-form" class="hidden">
+    <div class="input-row">
+      <input class="idea-input" id="idea-text" placeholder="describe your idea..." />
+    </div>
+    <div class="input-row">
+      <input class="idea-input" id="idea-type" placeholder="type + location + status..." />
+      <button class="save-btn" onclick="addIdea()">save</button>
+    </div>
+  </div>
+</div>
+
+<div id="stats" class="section">
+  <p class="section-title">page stats</p>
+
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat-num">1</span>
+      <div class="stat-label">reels posted</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">572</span>
+      <div class="stat-label">views</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">28</span>
+      <div class="stat-label">shares</div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat-num">37</span>
+      <div class="stat-label">likes</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <div class="stat-label">comments</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <div class="stat-label">reposts</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">first reel — camp kalote, maharashtra</div>
+    <div class="card-body">Macaws + roofline scarves + koi pond. Music: flute + water + soft wind. 28 shares on first post is exceptional — people felt it enough to send it to someone else.</div>
+  </div>
+
+  <button class="add-btn" onclick="sendPrompt('Update my brand bible stats with new reel performance')">+ update stats after next reel ↗</button>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleAddQuote() {
+  const f = document.getElementById('add-quote-form');
+  f.classList.toggle('hidden');
+}
+
+function addQuote() {
+  const main = document.getElementById('q-main').value.trim();
+  const gold = document.getElementById('q-gold').value.trim();
+  const sub = document.getElementById('q-sub').value.trim();
+  if (!main) return;
+  const highlighted = gold ? main.replace(gold, `<span>${gold}</span>`) : main;
+  const div = document.createElement('div');
+  div.className = 'quote-preview';
+  div.innerHTML = `<p class="qp-hook">still finding it —</p><p class="qp-main">${highlighted}</p><p class="qp-sub">${sub}</p>`;
+  document.getElementById('quote-list').appendChild(div);
+  document.getElementById('q-main').value = '';
+  document.getElementById('q-gold').value = '';
+  document.getElementById('q-sub').value = '';
+  document.getElementById('add-quote-form').classList.add('hidden');
+}
+
+function toggleAddIdea() {
+  const f = document.getElementById('add-idea-form');
+  f.classList.toggle('hidden');
+}
+
+function addIdea() {
+  const text = document.getElementById('idea-text').value.trim();
+  const type = document.getElementById('idea-type').value.trim();
+  if (!text) return;
+  const div = document.createElement('div');
+  div.className = 'idea-item';
+  div.innerHTML = `<div class="idea-dot"></div><div><div class="idea-text">${text}</div><div class="idea-type">${type}</div></div>`;
+  document.getElementById('ideas-list').appendChild(div);
+  document.getElementById('idea-text').value = '';
+  document.getElementById('idea-type').value = '';
+  document.getElementById('add-idea-form').classList.add('hidden');
+}
+</script>
+</html>
